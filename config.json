@@ -1,0 +1,68 @@
+{
+  "video_path": "videos/REC20260524-071700-3.mp4",
+  "model_name": "yolo11n.pt",
+  "tracker_type": "bytetrack.yaml",
+  "confidence_threshold": 0.35,
+  "vehicle_class_ids": [2, 3, 5, 7],
+  "review_min_visible_seconds": 10.0,
+  "review_min_confidence": 0.6,
+  "output_folders": {
+    "outputs": "outputs",
+    "logs": "logs",
+    "snapshots": "snapshots",
+    "clips": "outputs/clips",
+    "evidence": "outputs/evidence"
+  },
+  "database": {
+    "path": "data/vehicle_tracking.db"
+  },
+  "reid": {
+    "enabled": true,
+    "embedding_model": "opencv_color_texture_v1",
+    "embedding_cache_dir": "data/embeddings",
+    "similarity_threshold": 0.93,
+    "top_k_matches": 5
+  },
+  "review_score_weights": {
+    "visible_duration": 0.25,
+    "confidence": 0.20,
+    "centeredness": 0.15,
+    "box_size": 0.15,
+    "repeated_frequency": 0.15,
+    "zone_persistence": 0.10
+  },
+  "dashboard": {
+    "page_size": 25
+  },
+  "reports": {
+    "output_dir": "outputs/reports"
+  },
+  "event_clip_pre_roll_seconds": 3.0,
+  "event_clip_post_roll_seconds": 3.0,
+  "zones": [
+    {
+      "name": "left_lane",
+      "type": "polygon",
+      "normalized": true,
+      "points": [[0.0, 0.45], [0.34, 0.38], [0.46, 1.0], [0.0, 1.0]]
+    },
+    {
+      "name": "front_center",
+      "type": "polygon",
+      "normalized": true,
+      "points": [[0.34, 0.38], [0.66, 0.38], [0.72, 1.0], [0.28, 1.0]]
+    },
+    {
+      "name": "right_lane",
+      "type": "polygon",
+      "normalized": true,
+      "points": [[0.66, 0.38], [1.0, 0.45], [1.0, 1.0], [0.54, 1.0]]
+    },
+    {
+      "name": "rear_center",
+      "type": "rectangle",
+      "normalized": true,
+      "rect": [0.35, 0.55, 0.65, 1.0]
+    }
+  ]
+}

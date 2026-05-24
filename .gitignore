@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+Ultralytics/
+
+videos/*
+outputs/*
+logs/*
+snapshots/*
+data/*
+recordings/*
+
+!videos/.gitkeep
+!outputs/.gitkeep
+!logs/.gitkeep
+!snapshots/.gitkeep
